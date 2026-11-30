@@ -1,6 +1,46 @@
 # Validation status
 
-## Current: property tests and benchmarks (2026-11-27)
+## Current: Chapter 4 indirect encodings (2026-11-30)
+
+Verified on Linux x86_64 with Rust **1.100.0** and the **1.85.1 MSRV**.
+The full supplied Chapter 4 was reviewed; the
+[source audit](book/source-audit-ch04.md) records equations, declared variants and
+remaining scope. No dependency version or core GES trait changed.
+
+| Check | Actual result |
+| --- | --- |
+| Formatting and strict Clippy | Passed, all targets and features, `-D warnings`. |
+| Default tests | **285 passed**, including doctests. |
+| All-feature debug/release tests | **291 passed** in each mode, including doctests. |
+| Documentation | Passed with `RUSTDOCFLAGS=-D warnings`. |
+| Rust 1.85.1 | **291 tests passed**; both Criterion targets compiled. |
+| Criterion smoke checks | **17 cases passed**: ten foundations, seven indirect encodings. |
+| Chapter 4 study | **20/20 runs completed**, 69,120 training fitness calls; all seeds retained. |
+| Independent winner replay | All 15 CPPN genomes and five attention vectors reconstructed; maximum discrepancy **3.33e-16**. |
+| Historical artifacts | **428 tracked result/notebook files unchanged** from the base commit. |
+| Default NEAT replay | Twelve pre-change complete-batch fingerprints still match. |
+| Rust notebook | **14 code cells executed**, consecutive counts, zero errors, two live SVG figures. |
+| Report figures | Four PNG/SVG pairs generated from actual CSVs and visually checked. |
+
+The update adds **48 tests**, including three bounded Proptest properties.
+They cover neuron functions and inheritance, fixed/adaptive geometric decoding,
+strict expression and band thresholds, recurrent timing, connectivity pruning,
+resource limits, material choice, developmental equations, DCT energy,
+permutation-consistent attention voting and diffusion mass conservation.
+
+The notebook ran in a fresh Evcxr **0.22.0** kernel against the public library
+API. It performs a separate 128-call CPPN demonstration, analytical examples and
+seed-0 winner replays. Historical notebooks keep their original saved outputs.
+The [recorded protocol/results](book/results/ch04/README.md) distinguish training,
+held-out evaluation, resolution transfer and reporting work. No held-out tuning,
+runtime speedup or original research-benchmark reproduction is claimed.
+
+Commands, logs and machine-readable audit records are in
+[the Chapter 4 validation directory](book/results/ch04/validation/README.md).
+Linux execution is established locally; the CI workflow additionally includes
+Windows and a minimum-toolchain job. Remote CI status belongs to the PR checks.
+
+## Historical: property tests and benchmarks (2026-11-27)
 
 Verified on Linux x86_64 with Rust **1.100.0** and the **1.85.1 MSRV**.
 The update adds six bounded Proptest properties and ten Criterion benchmark

@@ -1,0 +1,109 @@
+[
+  {
+    "check": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "returncode": 0,
+    "seconds": 0.286
+  },
+  {
+    "check": "default-tests",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "returncode": 0,
+    "seconds": 16.37
+  },
+  {
+    "check": "all-features-tests",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--all-features",
+      "--locked"
+    ],
+    "returncode": 0,
+    "seconds": 17.566
+  },
+  {
+    "check": "release-tests",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--all-features",
+      "--release",
+      "--locked"
+    ],
+    "returncode": 0,
+    "seconds": 15.124
+  },
+  {
+    "check": "doc",
+    "command": [
+      "cargo",
+      "doc",
+      "--workspace",
+      "--all-features",
+      "--no-deps",
+      "--locked"
+    ],
+    "returncode": 0,
+    "seconds": 1.15
+  },
+  {
+    "check": "foundations-smoke",
+    "command": [
+      "cargo",
+      "bench",
+      "-p",
+      "nevo",
+      "--bench",
+      "foundations",
+      "--locked",
+      "--",
+      "--test"
+    ],
+    "returncode": 0,
+    "seconds": 2.272
+  },
+  {
+    "check": "indirect-smoke",
+    "command": [
+      "cargo",
+      "bench",
+      "-p",
+      "nevo",
+      "--bench",
+      "indirect",
+      "--locked",
+      "--",
+      "--test"
+    ],
+    "returncode": 0,
+    "seconds": 2.198
+  },
+  {
+    "check": "encoding-example",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "nevo",
+      "--example",
+      "ch04_encodings",
+      "--locked"
+    ],
+    "returncode": 0,
+    "seconds": 0.124
+  }
+]

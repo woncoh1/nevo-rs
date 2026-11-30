@@ -1,0 +1,9 @@
+encoding=AttentionSelector+Mlp
+parameters=Q[4,1],K[4,1],Mlp[2,2]
+selector_order=row-major Q then K; no biases
+controller_order=output neuron, input weights, bias
+controller_activation=Identity
+retrieval=top-1 normalized row,column center
+selected_job_id=1519
+selected_batch=64
+train_mse=0.00020590547611238095

@@ -10,6 +10,7 @@ solutions or copies of the textbook.
 | [Chapter 1](ch01_introduction.ipynb) | Evolve a three-gene controller, inspect held-out trajectories, then run the 100/20/80 GA population companion. |
 | [Chapter 2](ch02_foundations.ipynb) | GES, original four scalar searches, DE and ES modes, NSGA-II/ZDT1, MLP/XOR, recurrence, pooling/softmax and single/multi-head attention. |
 | [Chapter 3](ch03_neuroevolution.ipynb) | NEAT structure/GES and recurrence, Optdigits classification, control/held-out trials, the 60-run generalization study, saved-policy replay, spring-robot replay and parallel Deep GA. |
+| [Chapter 4](ch04_indirect_encodings.ipynb) | Development, learning/inheritance, CPPNs, fixed/multiagent/adaptive HyperNEAT, voxel bodies, attention selection and saved-winner replay. |
 
 ## Run interactively
 
@@ -35,8 +36,8 @@ loads `../crates/nevo`. First execution downloads and compiles dependencies.
 Start from a fresh kernel when reproducing a run: rerunning stateful training
 cells can continue existing state or replace it according to that cell's code.
 
-The library's tested MSRV is Rust 1.85.1. Development and the updated Chapter 3
-notebook use **Rust 1.100.0**. The setup above pins the tested **Evcxr 0.22.0**
+The library's tested MSRV is Rust 1.85.1. Development and the Chapter 3–4
+notebooks use **Rust 1.100.0**. The setup above pins the tested **Evcxr 0.22.0**
 kernel; this is a reproducibility choice, not a claim that it is the latest
 release. The old 0.15.1 kernel failed to start with the new compiler in this
 workspace; upgrading the kernel resolved that build-layout incompatibility.
@@ -45,7 +46,7 @@ Rust 1.85.1 validation record. See [VALIDATION.md](../VALIDATION.md) for the exa
 checks and versions. Let Evcxr manage its generated build directory; do not
 force a separate `CARGO_TARGET_DIR` when launching this kernel.
 
-All three notebooks pin Plotters 0.3.7 with `evcxr` and `line_series` features. The
+All four notebooks pin Plotters 0.3.7 with `evcxr` and `line_series` features. The
 Chapter 2 notebook also declares rand_chacha 0.9.0 to reproduce independent
 initialization stream 2. Chapter 3 enables `nevo`'s `parallel` feature and
 pins Rayon 1.10.0 for an explicitly sized four-worker pool. These notebook dependencies do not add plotting tools
@@ -136,6 +137,34 @@ replay policies. See [the protocol and actual findings](../book/results/ch03_gen
 A quick `--smoke` run is an installation check with a different declared budget,
 not a substitute for the full study.
 
+## Chapter 4 data and work budgets
+
+The notebook has 14 executable Rust cells. Its live CPPN example uses eight
+batches × 16 candidates × 144 coordinate queries: **128 fitness calls and
+18,432 CPPN queries**. This small demonstration is separate from the full study.
+
+It reads all **20** recorded runs, reports every seed, and restores the seed-0
+winners with their neuron functions. Image replay adds 1,250 CPPN queries;
+HyperNEAT replay adds 106 CPPN queries and 14 controller calls; attention replay
+adds 32 selection/controller calls. These diagnostics never update an optimizer.
+The two inline SVG figures are produced by Rust from actual function evaluations
+and freshly replayed image outputs. Other cells demonstrate deterministic rules,
+hypernetwork composition, explicit learning inheritance and recurrent timing.
+
+To regenerate the full five-seed study (69,120 fitness calls), choose a new
+output directory:
+
+```sh
+cargo run -p nevo --example ch04_indirect --release --locked -- results/ch04
+python scripts/plot_ch04.py --input results/ch04 --output results/ch04
+```
+
+The report script uses NumPy and Matplotlib only to read and plot Rust CSVs.
+The manifest distinguishes disjoint-grid image evaluation, HyperNEAT resolution
+transfer and changed-background attention evaluation. No original game or
+soft-body benchmark reproduction is implied. See
+[the protocol and results](../book/results/ch04/README.md).
+
 ## Headless execution
 
 After installing the kernel and nbconvert:
@@ -146,8 +175,8 @@ cd notebooks
 rustup run 1.100.0 jupyter nbconvert --to notebook --execute --inplace ch03_neuroevolution.ipynb --ExecutePreprocessor.timeout=600
 ```
 
-Replace the filename with `ch01_introduction.ipynb` or `ch02_foundations.ipynb`
-to run an earlier chapter. The
+Replace the filename with `ch04_indirect_encodings.ipynb`,
+`ch01_introduction.ipynb` or `ch02_foundations.ipynb` to run another chapter. The
 command-line examples provide an alternative when Jupyter is unnecessary.
 
 ## References
@@ -157,3 +186,4 @@ command-line examples provide an alternative when Jupyter is unnecessary.
 - [Chapter 2 explanations and method references](../book/ch02_foundations.md)
 
 - [Chapter 3 explanations and method references](../book/ch03_neuroevolution.md)
+- [Chapter 4 explanations and method references](../book/ch04_indirect_encodings.md)

@@ -1,0 +1,9 @@
+encoding=CppnNeat
+mode=FeedForward
+input_order=ascending node ID
+output_order=ascending node ID
+bias=1
+activation=per-node CSV; Sigmoid means logistic(4.9*x)
+selected_job_id=3885
+selected_batch=61
+train_mse=0.08557277954984732

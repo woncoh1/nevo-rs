@@ -4,7 +4,8 @@ use rand_chacha::rand_core::RngCore;
 
 use super::genome::creates_cycle;
 use super::{
-    ConnectionGene, Genome, InnovationTracker, NeatError, NetworkMode, NodeGene, NodeKind,
+    ConnectionGene, Genome, InnovationTracker, NeatError, NetworkMode, NodeActivation, NodeGene,
+    NodeKind,
 };
 use crate::algorithms::common::{symmetric, uniform_index, uniform01};
 
@@ -61,6 +62,11 @@ pub struct MutationConfig {
     pub add_node_probability: f64,
     /// Independent per-child probability of adding one admissible connection.
     pub add_connection_probability: f64,
+    /// Functions sampled uniformly when a split actually adds a node.
+    ///
+    /// Must be nonempty. The default contains only the historical NEAT sigmoid;
+    /// a singleton consumes no additional random draw.
+    pub new_node_activations: Vec<NodeActivation>,
 }
 
 impl Default for MutationConfig {
@@ -72,12 +78,18 @@ impl Default for MutationConfig {
             weight_bound: 1.0,
             add_node_probability: 0.03,
             add_connection_probability: 0.05,
+            new_node_activations: vec![NodeActivation::Sigmoid],
         }
     }
 }
 
 impl MutationConfig {
     pub(crate) fn validate(&self) -> Result<(), NeatError> {
+        if self.new_node_activations.is_empty() {
+            return Err(NeatError::InvalidConfig(
+                "new-node activation choices must be nonempty",
+            ));
+        }
         if [
             self.weight_probability,
             self.perturb_probability,
@@ -159,6 +171,7 @@ fn compatible_history(left: &Genome, right: &Genome) -> Result<(), NeatError> {
 ///
 /// Disabled genes are included. `N` is the larger gene count, except that small
 /// genomes use 1. With no matching genes the weight-difference term is zero.
+/// Activation differences do not contribute to this historical distance.
 pub fn compatibility_distance(
     left: &Genome,
     right: &Genome,
@@ -275,7 +288,8 @@ pub fn add_connection(
         weight,
         enabled: true,
     });
-    let next = Genome::with_mode(genome.nodes.clone(), links, genome.mode)?;
+    let mut next = Genome::with_mode(genome.nodes.clone(), links, genome.mode)?;
+    next.activations.clone_from(&genome.activations);
     next_tracker.validate_genome(&next)?;
     *genome = next;
     *tracker = next_tracker;
@@ -295,6 +309,14 @@ pub fn split_connection(
     tracker: &mut InnovationTracker,
     innovation: u64,
 ) -> Result<bool, NeatError> {
+    Ok(split_connection_node(genome, tracker, innovation)?.is_some())
+}
+
+fn split_connection_node(
+    genome: &mut Genome,
+    tracker: &mut InnovationTracker,
+    innovation: u64,
+) -> Result<Option<u64>, NeatError> {
     tracker.validate_genome(genome)?;
     let index = genome
         .connections
@@ -305,12 +327,12 @@ pub fn split_connection(
         ))?;
     let old = &genome.connections[index];
     if !old.enabled {
-        return Ok(false);
+        return Ok(None);
     }
     let mut next_tracker = tracker.clone();
     let split = next_tracker.split(innovation)?;
     if genome.nodes.iter().any(|node| node.id == split.node) {
-        return Ok(false);
+        return Ok(None);
     }
     let mut nodes = genome.nodes.clone();
     nodes.push(NodeGene {
@@ -333,11 +355,12 @@ pub fn split_connection(
         weight: old.weight,
         enabled: true,
     });
-    let next = Genome::with_mode(nodes, links, genome.mode)?;
+    let mut next = Genome::with_mode(nodes, links, genome.mode)?;
+    next.activations.clone_from(&genome.activations);
     next_tracker.validate_genome(&next)?;
     *genome = next;
     *tracker = next_tracker;
-    Ok(true)
+    Ok(Some(split.node))
 }
 
 /// Mutate finite weights, including disabled historical genes, without changing topology.
@@ -381,6 +404,8 @@ pub fn mutate_weights(
 /// mutation samples uniformly from enabled genes; edge addition samples
 /// uniformly from all admissible missing endpoint pairs. A saturated graph
 /// makes the corresponding mutation a no-op instead of failing the run.
+/// Each newly added node independently samples `new_node_activations`; existing
+/// functions remain unchanged.
 pub fn mutate(
     genome: &mut Genome,
     tracker: &mut InnovationTracker,
@@ -402,11 +427,19 @@ pub fn mutate(
             .map(|link| link.innovation)
             .collect();
         if !enabled.is_empty() {
-            split_connection(
+            if let Some(node) = split_connection_node(
                 &mut next,
                 next_tracker.get_or_insert_with(|| tracker.clone()),
                 enabled[uniform_index(enabled.len(), rng)],
-            )?;
+            )? {
+                let choices = &config.new_node_activations;
+                let index = if choices.len() == 1 {
+                    0
+                } else {
+                    uniform_index(choices.len(), rng)
+                };
+                next.set_activation(node, choices[index])?;
+            }
         }
     }
     if uniform01(rng) < config.add_connection_probability {
@@ -468,6 +501,9 @@ pub fn mutate(
 /// when both parents are DAGs. Historical IDs are never rewritten.
 /// Recurrent mode keeps inherited feedback enabled according to the same
 /// disable probability, without a DAG guard. Parents must share a mode.
+/// Matching nodes with different activation functions inherit either parent's
+/// function with equal probability; identical functions need no random draw.
+/// A node found in only one parent retains that parent's function.
 pub fn crossover(
     left: &Genome,
     left_fitness: f64,
@@ -553,5 +589,36 @@ pub fn crossover(
         .filter(|node| node.kind != NodeKind::Hidden || referenced.contains(&node.id))
         .map(|node| (node.id, node.clone()))
         .collect();
-    Genome::with_mode(nodes.into_values().collect(), links, left.mode)
+    let mut child = Genome::with_mode(nodes.into_values().collect(), links, left.mode)?;
+    for node in &child.nodes {
+        if !matches!(node.kind, NodeKind::Hidden | NodeKind::Output) {
+            continue;
+        }
+        let left_activation = left
+            .nodes
+            .binary_search_by_key(&node.id, |node| node.id)
+            .ok()
+            .map(|_| left.activations.get(&node.id).copied().unwrap_or_default());
+        let right_activation = right
+            .nodes
+            .binary_search_by_key(&node.id, |node| node.id)
+            .ok()
+            .map(|_| right.activations.get(&node.id).copied().unwrap_or_default());
+        let activation = match (left_activation, right_activation) {
+            (Some(a), Some(b)) if a != b => {
+                if uniform01(rng) < 0.5 {
+                    a
+                } else {
+                    b
+                }
+            }
+            (Some(a), _) => a,
+            (_, Some(b)) => b,
+            (None, None) => unreachable!("child nodes come from a parent"),
+        };
+        if activation != NodeActivation::Sigmoid {
+            child.activations.insert(node.id, activation);
+        }
+    }
+    Ok(child)
 }

@@ -8,6 +8,11 @@
 //! inputs, previous-tick hidden/output sources, simultaneous neuron updates.
 //! It is a declared temporal convention, not an implicit cycle traversal rule.
 //!
+//! Hidden/output neurons carry a [`NodeActivation`], defaulting to the historical
+//! steepened sigmoid. [`crate::algorithms::NeatConfig::cppn`] enables varied
+//! functions when adding nodes, with the same historical crossover and species
+//! engine. Functions are inherited but do not enter compatibility distance.
+//!
 //! An innovation number is meaningful within its shared [`InnovationTracker`].
 //! Genomes from independent evolutionary histories must not be mixed merely
 //! because their integer identifiers happen to agree.
@@ -21,7 +26,8 @@ mod operators;
 mod species;
 
 pub use genome::{
-    ConnectionGene, FeedForwardNetwork, Genome, NetworkMode, NodeGene, NodeKind, RecurrentNetwork,
+    ConnectionGene, FeedForwardNetwork, Genome, NetworkMode, NodeActivation, NodeGene, NodeKind,
+    RecurrentNetwork,
 };
 pub use innovation::InnovationTracker;
 pub use operators::{

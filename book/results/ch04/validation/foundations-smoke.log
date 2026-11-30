@@ -1,0 +1,26 @@
+   Compiling nevo v0.1.0-dev (<repo>/crates/nevo)
+    Finished `bench` profile [optimized] target(s) in 2.23s
+     Running benches/foundations.rs (<workspace>/target_ch03g/release/build/nevo/29a4880d622744c9/out/foundations-29a4880d622744c9)
+Testing ga_sphere_generation/8
+Success
+Testing ga_sphere_generation/32
+Success
+Testing ga_sphere_generation/128
+Success
+
+Testing mlp_forward/8
+Success
+Testing mlp_forward/32
+Success
+Testing mlp_forward/128
+Success
+
+Testing neat_compile/0
+Success
+Testing neat_compile/8
+Success
+
+Testing neat_forward/0
+Success
+Testing neat_forward/8
+Success

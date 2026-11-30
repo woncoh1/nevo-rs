@@ -1,7 +1,8 @@
 # Coverage
 
 Reviewed against the supplied full PDFs of Chapters 1–3 and the front matter on
-**2026-11-24**, with recurrent/generalization coverage updated **2026-11-25**.
+**2026-11-24**, with recurrent/generalization coverage updated **2026-11-25**
+and the supplied full Chapter 4 reviewed **2026-11-30**.
 Page numbers below are the book's printed page numbers. This
 registry separates implemented methods, declared variants, original teaching
 tasks, and experiments still to reproduce. A chapter label does not mean every
@@ -40,7 +41,7 @@ method mentioned in that chapter has been implemented.
 
 | Book area | Current scope | Remaining boundary |
 | --- | --- | --- |
-| Taxonomy §3.1, pp.49–52 | Weight vectors, topology/weight graphs and replayable seed histories. | Seed history is not a developmental indirect encoding; developmental methods begin in Chapter 4. |
+| Taxonomy §3.1, pp.49–52 | Weight vectors, topology/weight graphs and replayable seed histories. | Chapter 4 §4.2.2 also discusses mutation-seed histories under grammatical encodings; they do not themselves model developmental growth or impose structural regularity. |
 | Robot case study §3.2, pp.53–56 | Native CartPole and original three-particle SpringWalker, explicit trial resets and held-out reporting. | **BipedalWalkerHardcore is unimplemented.** Its Box2D body, 24 observations, 4 actions, two hidden layers, 16 random training rollouts and 100-trial evaluation are not reproduced. |
 | Stochastic policies §3.2.5, p.56 | Current control policies are deterministic. | Reusable Gaussian action head and associated sampling policy are not implemented. |
 | NEAT §§3.3.1–3.3.3, pp.57–62 | Feedforward and synchronous recurrent graphs, historical genes, structure mutation, aligned crossover, persistent species, sharing and exact quotas. | Fixed threshold, species-membership sharing, explicit tick/reset semantics and other variant choices are documented. |
@@ -50,8 +51,29 @@ method mentioned in that chapter has been implemented.
 | Compute §3.4.3, pp.69–70 | Optional CPU evaluation through Rayon; exact serial/worker replay checks. | No GPU/TPU, SIMD, tensor batching or multi-machine distribution. |
 | Published assignment themes | Genuine 8×8 Optdigits classification and CartPole GA/ES experiments. | Original accessible tasks/splits, not MNIST, official solutions or paper benchmark replications. |
 | Review questions | Original explanations and extension prompts. | Textbook questions/solutions are not redistributed. |
-| Chapters 4–14 and Chapter 15 epilogue | Not implemented. | Front matter and §1.4 p.11 establish the full chapter range. |
+| Chapters 5–14 and Chapter 15 epilogue | Not implemented. | Front matter and §1.4 p.11 establish the full chapter range. |
 | Burn/Bevy integration | Planned optional adapters. | No backend dependencies added in this source audit. |
+
+## Chapter 4: indirect encodings
+
+| Book area | Current scope | Remaining boundary |
+| --- | --- | --- |
+| Regularity §4.1, pp.73–75 | Coordinate-based pattern fitting on two original targets, disjoint-grid evaluation. | No controlled direct-versus-indirect encoding comparison or universal regularity advantage. |
+| Chemical development §4.2.1, pp.75–77 | `reaction_diffusion_step`: caller-supplied reaction law, periodic unit-grid diffusion, explicit Euler. | Full GRN and chemically guided neuron growth are unimplemented. |
+| Rewriting §4.2.2, pp.77–81 | Bounded deterministic parallel `rewrite_lsystem`. | Full cellular-encoding graph-rewrite GP, its evolutionary operators and experiment are unimplemented. |
+| Learning §4.2.3, pp.81–85 | Exact Hebbian-with-decay scalar/vector updates; existing MLP learning and explicit inheritance demonstration. | No Lamarckian GA, evolved plasticity protocol or Baldwin-effect experiment. |
+| CPPN-NEAT §4.3.1, pp.86–90 | Per-node functions, inherited choices, function sampling on new nodes, existing NEAT search; two image tasks. | Function set/formulas and topology/weight-only compatibility are declared choices. |
+| Voxel morphology §4.3.2, pp.90–91 | Four inputs/five outputs, material argmax, central six-connected component. | Soft-body physics and evolved locomotion are unimplemented. |
+| HyperNEAT §4.3.3, pp.91–95 | Fixed adjacent-layer substrates, weight/LEO output mapping, distance input, explicit scale and activation. | No published checkers/quadruped experiment or full HybrID protocol. |
+| Multiagent HyperNEAT §4.3.4, pp.95–98 | Shared CPPN with an extra agent-role coordinate; deterministic example. | Predator/prey coevolution and cooperative-performance claims remain outside scope. |
+| ES-HyperNEAT §4.3.5, pp.98–101 | Adaptive quadtree, descendant-leaf variance, band extraction, iterative hidden discovery, path pruning, bounded decode. | Explicit synchronous recurrent timing; no maze reproduction or evolutionary performance study. |
+| Other indirect encodings §4.3.6, pp.101–104 | General/dynamic hypernetwork composition; orthonormal low-frequency inverse DCT. | DCT ordering is a declared variant; original CNS protocol and DPPN gradient training are unimplemented. |
+| AttentionAgent §4.4, pp.104–110 | HWC patch extraction, Q/K projections, scaled softmax, column votes, top-K centers; CMA-ES toy localization and background shift. | No recurrent CarRacing/VizDoom agent or original game benchmarks; attention storage remains quadratic. |
+| Review §4.5, p.111 | Original explanations and executable notebook. | No textbook questions or official solutions redistributed. |
+
+See [the Chapter 4 source audit](book/source-audit-ch04.md),
+[walkthrough](book/ch04_indirect_encodings.md), and
+[recorded experiments](book/results/ch04/README.md).
 
 ## Source and interpretation boundary
 

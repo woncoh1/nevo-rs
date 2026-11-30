@@ -7,7 +7,8 @@ use super::batch::Batch;
 use super::common::{seeded_rng, symmetric, uniform_index, uniform01};
 use crate::neat::{
     CompatibilityConfig, Genome, InnovationTracker, MutationConfig, NeatError, NetworkMode,
-    SpeciesStats, allocate_offspring, compatibility_distance, crossover, mutate,
+    NodeActivation, NodeKind, SpeciesStats, allocate_offspring, compatibility_distance, crossover,
+    mutate,
 };
 use crate::{Algorithm, Evaluated, Job};
 
@@ -16,8 +17,10 @@ use crate::{Algorithm, Evaluated, Job};
 pub struct NeatConfig {
     /// Number of external inputs, excluding the automatically added bias.
     pub inputs: usize,
-    /// Number of sigmoid output nodes.
+    /// Number of output nodes.
     pub outputs: usize,
+    /// Initial output function, inherited by subsequent generations; defaults to sigmoid.
+    pub output_activation: NodeActivation,
     /// Graph and phenotype execution mode; defaults to feedforward.
     pub mode: NetworkMode,
     /// Number of newly evaluated genomes in every batch, including initialization.
@@ -56,6 +59,7 @@ impl NeatConfig {
         Self {
             inputs,
             outputs,
+            output_activation: NodeActivation::Sigmoid,
             mode: NetworkMode::FeedForward,
             population: 150,
             seed,
@@ -69,6 +73,26 @@ impl NeatConfig {
             stagnation_generations: 15,
             champion_min_offspring: 5,
         }
+    }
+
+    /// Evolve a feedforward CPPN using the existing NEAT reproduction engine.
+    ///
+    /// Outputs use `tanh` for signed patterns. Added hidden nodes sample sigmoid,
+    /// Gaussian, sine, linear, or absolute value uniformly. Set
+    /// `mutation.new_node_activations` to customize this set. Function choices
+    /// are inherited at crossover but are not mutated in place; compatibility
+    /// remains the historical topology/weight distance.
+    pub fn cppn(inputs: usize, outputs: usize, seed: u64) -> Self {
+        let mut config = Self::new(inputs, outputs, seed);
+        config.output_activation = NodeActivation::Tanh;
+        config.mutation.new_node_activations = vec![
+            NodeActivation::Sigmoid,
+            NodeActivation::Gaussian,
+            NodeActivation::Sine,
+            NodeActivation::Linear,
+            NodeActivation::Absolute,
+        ];
+        config
     }
 
     fn validate(&self) -> Result<(), NeatError> {
@@ -133,6 +157,7 @@ struct Species {
 /// All genomes start with direct input/bias-to-output edges and no hidden
 /// neurons. Innovation-aligned crossover, structural mutation, compatibility
 /// species, and explicit fitness sharing jointly control reproduction.
+/// [`NeatConfig::cppn`] uses the same algorithm with varied neuron functions.
 ///
 /// `select` assigns evaluated genomes to the first compatible representative,
 /// updates persistent species, removes stagnant species from reproduction
@@ -236,7 +261,19 @@ impl Algorithm for Neat {
                 let weights = (0..tracker.initial_connection_count())
                     .map(|_| symmetric(&mut rng, self.config.mutation.weight_bound))
                     .collect();
-                inputs.push(tracker.initial_genome(weights)?);
+                let mut genome = tracker.initial_genome(weights)?;
+                if self.config.output_activation != NodeActivation::Sigmoid {
+                    let outputs: Vec<_> = genome
+                        .nodes()
+                        .iter()
+                        .filter(|node| node.kind == NodeKind::Output)
+                        .map(|node| node.id)
+                        .collect();
+                    for output in outputs {
+                        genome.set_activation(output, self.config.output_activation)?;
+                    }
+                }
+                inputs.push(genome);
             }
         } else {
             tracker.begin_generation();

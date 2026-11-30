@@ -1,0 +1,23 @@
+   Compiling nevo v0.1.0-dev (<repo>/crates/nevo)
+    Finished `release` profile [optimized] target(s) in 6.64s
+     Running `<workspace>/target_ch03g/release/examples/ch04_indirect results/ch04`
+cppn_regular seed 0: train MSE 0.545997 -> 0.085573; test 0.088374
+cppn_less_regular seed 0: train MSE 0.313615 -> 0.197476; test 0.198482
+hyperneat seed 0: train MSE 0.164642 -> 0.006399; test 0.004956
+attention seed 0: train MSE 0.268847 -> 0.000206; changed background 0.000206
+cppn_regular seed 1: train MSE 0.544368 -> 0.072793; test 0.076140
+cppn_less_regular seed 1: train MSE 0.312306 -> 0.191648; test 0.193477
+hyperneat seed 1: train MSE 0.110791 -> 0.038706; test 0.035494
+attention seed 1: train MSE 0.185179 -> 0.000057; changed background 0.000057
+cppn_regular seed 2: train MSE 0.544447 -> 0.294167; test 0.296002
+cppn_less_regular seed 2: train MSE 0.308675 -> 0.090650; test 0.092637
+hyperneat seed 2: train MSE 0.121219 -> 0.089684; test 0.088486
+attention seed 2: train MSE 0.508391 -> 0.000210; changed background 0.000210
+cppn_regular seed 3: train MSE 0.519121 -> 0.222854; test 0.225149
+cppn_less_regular seed 3: train MSE 0.284912 -> 0.120615; test 0.121615
+hyperneat seed 3: train MSE 0.106738 -> 0.081811; test 0.082884
+attention seed 3: train MSE 0.106132 -> 0.000021; changed background 0.000021
+cppn_regular seed 4: train MSE 0.547285 -> 0.309695; test 0.312232
+cppn_less_regular seed 4: train MSE 0.314244 -> 0.114540; test 0.116365
+hyperneat seed 4: train MSE 0.158520 -> 0.017963; test 0.016260
+attention seed 4: train MSE 0.281069 -> 0.000221; changed background 0.000221

@@ -24,6 +24,10 @@ proptest = { version = "=1.11.0", default-features = false, features = ["std"] }
 name = "foundations"
 harness = false
 
+[[bench]]
+name = "indirect"
+harness = false
+
 [[example]]
 name = "ch03_parallel"
 required-features = ["parallel"]

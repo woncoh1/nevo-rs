@@ -1,0 +1,680 @@
+{
+  "status": "passed",
+  "method": "Independent Python reconstruction of the exported graphs and attention/controller parameters; no Rust optimizer calls and no raw-data writes.",
+  "comparisons_absolute_tolerance": 2e-12,
+  "numerical_and_structural_checks": "Automated by this script; failures raise ValueError.",
+  "source_review": {
+    "method": "Manual review of the checked-in Chapter 4 protocol; these findings are recorded context, not automated source-analysis results.",
+    "manifest_written_before_evolution": true,
+    "fixed_budget_no_early_stopping": true,
+    "image_training_uses_only_12_grid": true,
+    "hyperneat_training_uses_only_5_node_substrate": true,
+    "attention_training_uses_only_original_background": true,
+    "heldout_evaluation_occurs_after_final_select": true,
+    "no_heldout_selection_or_optimizer_update": true,
+    "protocol_retuning_after_run": "No settings changed after smoke/full run; manual source review confirmed the declared fixed-budget protocol. This script does not verify tuning history."
+  },
+  "row_counts": {
+    "runs.csv": 20,
+    "curves.csv": 1280,
+    "image_samples.csv": 6250,
+    "substrate_weights.csv": 530,
+    "attention_samples.csv": 160,
+    "diagnostics.csv": 30
+  },
+  "completed_runs": 20,
+  "runtime_failures": 0,
+  "strict_training_improvements": 20,
+  "success_threshold": "No predeclared convergence threshold; success/failure rates beyond execution completion and improvement are not inferred.",
+  "total_training_fitness_calls": 69120,
+  "training_work_derived_from_fixed_cases": {
+    "cppn_queries": 6410240,
+    "substrate_controller_calls": 102400,
+    "attention_selection_and_controller_calls": 122880
+  },
+  "diagnostic_totals": {
+    "cppn_queries": 6780,
+    "controller_calls": 205,
+    "attention_selections": 160
+  },
+  "winner_genomes_validated_and_replayed": 15,
+  "winner_attention_vectors_validated_and_replayed": 5,
+  "maximum_absolute_comparison_errors": {
+    "initial_mse_matches_first_curve": 0.0,
+    "final_mse_matches_last_curve": 0.0,
+    "metadata_training_mse": 0.0,
+    "selected_batch_contains_final_best": 0.0,
+    "no_improvement_after_selected_winner": 0.0,
+    "attention_target_center": 0.0,
+    "attention_controller_replay": 0.0,
+    "winner_training_mse_replay": 1.6653345369377348e-16,
+    "winner_test_mse_replay": 3.3306690738754696e-16,
+    "image_target_values": 1.1102230246251565e-16,
+    "image_prediction_replay": 0.0,
+    "substrate_expected_values": 0.0,
+    "substrate_weight_replay": 0.0,
+    "shared_substrate_coordinates_exactly_preserve_weights": 0.0
+  },
+  "checks": {
+    "report_does_not_overwrite_raw_input": 1,
+    "row_count_runs.csv": 1,
+    "row_count_curves.csv": 1,
+    "row_count_image_samples.csv": 1,
+    "row_count_substrate_weights.csv": 1,
+    "row_count_attention_samples.csv": 1,
+    "row_count_diagnostics.csv": 1,
+    "complete_raw_file_count": 1,
+    "all_experiment_seed_pairs": 1,
+    "exact_fixed_fitness_budget": 20,
+    "all_64_batches": 20,
+    "curve_evaluation_counts": 20,
+    "monotone_best_so_far_curve": 20,
+    "initial_mse_matches_first_curve": 20,
+    "final_mse_matches_last_curve": 20,
+    "strict_training_improvement": 20,
+    "selected_job_batch_and_budget": 20,
+    "metadata_training_mse": 20,
+    "selected_batch_contains_final_best": 20,
+    "no_improvement_after_selected_winner": 20,
+    "complete_attention_parameter_vector": 5,
+    "finite_attention_parameters": 5,
+    "all_attention_target_locations": 10,
+    "attention_target_center": 320,
+    "attention_selector_replay": 160,
+    "attention_controller_replay": 320,
+    "winner_training_mse_replay": 20,
+    "winner_test_mse_replay": 20,
+    "exported_feedforward_mode": 15,
+    "unique_sorted_node_ids": 15,
+    "genome_roles_and_dimensions": 15,
+    "genome_hidden_count_matches_run": 15,
+    "valid_node_role": 115,
+    "valid_node_activation": 115,
+    "unique_sorted_innovations": 15,
+    "unique_connection_endpoints": 15,
+    "connection_endpoints_exist": 173,
+    "finite_connection_weights": 173,
+    "valid_connection_enable_flag": 173,
+    "no_external_destinations": 173,
+    "feedforward_connection_roles": 173,
+    "genome_enabled_count_matches_run": 15,
+    "enabled_graph_is_acyclic": 15,
+    "complete_image_sample_grid": 10,
+    "image_target_values": 6250,
+    "replay_input_dimensions": 8220,
+    "finite_replayed_activation": 33543,
+    "image_prediction_replay": 6250,
+    "complete_substrate_weight_grid": 10,
+    "substrate_expected_values": 530,
+    "substrate_weight_replay": 530,
+    "shared_substrate_coordinates_exactly_preserve_weights": 125,
+    "exact_diagnostic_counts": 30,
+    "all_diagnostic_stages": 1,
+    "exact_rational_image_coordinate_disjointness": 1,
+    "hyperneat_transfer_shares_all_training_coordinates": 1,
+    "all_raw_files_unchanged_by_audit": 1
+  },
+  "summaries": {
+    "cppn_regular": {
+      "initial_mse": {
+        "median": 0.5444470307021567,
+        "mean": 0.5402438359844751,
+        "sample_sd": 0.011869442592648187,
+        "min": 0.5191210728030018,
+        "max": 0.5472851055642145
+      },
+      "train_mse": {
+        "median": 0.22285351082142735,
+        "mean": 0.1970162415401306,
+        "sample_sd": 0.11253145778190612,
+        "min": 0.07279313902178086,
+        "max": 0.30969492453190517
+      },
+      "test_mse": {
+        "median": 0.22514922798716203,
+        "mean": 0.1995793833103725,
+        "sample_sd": 0.1120775699211462,
+        "min": 0.07613970187692401,
+        "max": 0.3122315000373147
+      },
+      "training_relative_improvement": {
+        "median": 0.5707099509212243,
+        "mean": 0.6348166700553373,
+        "sample_sd": 0.20741443216465338,
+        "min": 0.4341250631832373,
+        "max": 0.866279659324479
+      },
+      "completed_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strictly_improved_training_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "cppn_less_regular": {
+      "initial_mse": {
+        "median": 0.31230603767529996,
+        "mean": 0.30675036003899836,
+        "sample_sd": 0.012397057037238332,
+        "min": 0.2849122237067183,
+        "max": 0.31424406863404
+      },
+      "train_mse": {
+        "median": 0.1206149005950441,
+        "mean": 0.1429857776787972,
+        "sample_sd": 0.0484403012952658,
+        "min": 0.0906502364578563,
+        "max": 0.1974761529538065
+      },
+      "test_mse": {
+        "median": 0.12161491770298212,
+        "mean": 0.14451517619501442,
+        "sample_sd": 0.048264290785413604,
+        "min": 0.09263739681818599,
+        "max": 0.19848163471633984
+      },
+      "training_relative_improvement": {
+        "median": 0.5766594390867479,
+        "mean": 0.5350318666867881,
+        "sample_sd": 0.15033800282768905,
+        "min": 0.37032242710191765,
+        "max": 0.7063244236282749
+      },
+      "completed_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strictly_improved_training_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "hyperneat": {
+      "initial_mse": {
+        "median": 0.12121936142784406,
+        "mean": 0.1323822057687209,
+        "sample_sd": 0.02725934053594139,
+        "min": 0.10673840515923372,
+        "max": 0.1646424596816507
+      },
+      "train_mse": {
+        "median": 0.038705815092158646,
+        "mean": 0.0469126173999256,
+        "sample_sd": 0.03739672348912901,
+        "min": 0.006398781774427986,
+        "max": 0.08968362842677546
+      },
+      "test_mse": {
+        "median": 0.03549421639060681,
+        "mean": 0.04561587056864888,
+        "sample_sd": 0.038223494777474276,
+        "min": 0.004955685217662472,
+        "max": 0.08848561205156635
+      },
+      "training_relative_improvement": {
+        "median": 0.6506413309360144,
+        "mean": 0.5984288965523181,
+        "sample_sd": 0.34093583895308577,
+        "min": 0.23353366918703078,
+        "max": 0.9611352880247261
+      },
+      "completed_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strictly_improved_training_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "attention": {
+      "initial_mse": {
+        "median": 0.26884651150974603,
+        "mean": 0.2699233354517932,
+        "sample_sd": 0.15083227788922793,
+        "min": 0.10613180801810003,
+        "max": 0.5083909214819634
+      },
+      "train_mse": {
+        "median": 0.00020590547611238095,
+        "mean": 0.00014287505234492184,
+        "sample_sd": 9.598942090959394e-05,
+        "min": 2.0653395874925797e-05,
+        "max": 0.00022106775528623352
+      },
+      "test_mse": {
+        "median": 0.00020590547611238095,
+        "mean": 0.00014287505234492184,
+        "sample_sd": 9.598942090959394e-05,
+        "min": 2.0653395874925797e-05,
+        "max": 0.00022106775528623352
+      },
+      "training_relative_improvement": {
+        "median": 0.9995875281844077,
+        "mean": 0.9995064852861207,
+        "sample_sd": 0.0002694160954328491,
+        "min": 0.9992134746582185,
+        "max": 0.9998053986240261
+      },
+      "completed_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strictly_improved_training_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "per_seed": [
+    {
+      "experiment": "attention",
+      "seed": 0,
+      "initial_mse": 0.26884651150974603,
+      "train_mse": 0.00020590547611238095,
+      "test_mse": 0.00020590547611238095,
+      "training_relative_improvement": 0.9992341151277876,
+      "selected_batch": 64
+    },
+    {
+      "experiment": "attention",
+      "seed": 1,
+      "initial_mse": 0.18517860916530524,
+      "train_mse": 5.705170803672386e-05,
+      "test_mse": 5.705170803672386e-05,
+      "training_relative_improvement": 0.9996919098361636,
+      "selected_batch": 64
+    },
+    {
+      "experiment": "attention",
+      "seed": 2,
+      "initial_mse": 0.5083909214819634,
+      "train_mse": 0.00020969692641434505,
+      "test_mse": 0.00020969692641434505,
+      "training_relative_improvement": 0.9995875281844077,
+      "selected_batch": 64
+    },
+    {
+      "experiment": "attention",
+      "seed": 3,
+      "initial_mse": 0.10613180801810003,
+      "train_mse": 2.0653395874925797e-05,
+      "test_mse": 2.0653395874925797e-05,
+      "training_relative_improvement": 0.9998053986240261,
+      "selected_batch": 64
+    },
+    {
+      "experiment": "attention",
+      "seed": 4,
+      "initial_mse": 0.28106882708385134,
+      "train_mse": 0.00022106775528623352,
+      "test_mse": 0.00022106775528623352,
+      "training_relative_improvement": 0.9992134746582185,
+      "selected_batch": 61
+    },
+    {
+      "experiment": "cppn_less_regular",
+      "seed": 0,
+      "initial_mse": 0.3136147156153668,
+      "train_mse": 0.1974761529538065,
+      "test_mse": 0.19848163471633984,
+      "training_relative_improvement": 0.37032242710191765,
+      "selected_batch": 60
+    },
+    {
+      "experiment": "cppn_less_regular",
+      "seed": 1,
+      "initial_mse": 0.31230603767529996,
+      "train_mse": 0.19164792313919787,
+      "test_mse": 0.1934767803796943,
+      "training_relative_improvement": 0.3863457633872214,
+      "selected_batch": 64
+    },
+    {
+      "experiment": "cppn_less_regular",
+      "seed": 2,
+      "initial_mse": 0.30867475456356686,
+      "train_mse": 0.0906502364578563,
+      "test_mse": 0.09263739681818599,
+      "training_relative_improvement": 0.7063244236282749,
+      "selected_batch": 53
+    },
+    {
+      "experiment": "cppn_less_regular",
+      "seed": 3,
+      "initial_mse": 0.2849122237067183,
+      "train_mse": 0.1206149005950441,
+      "test_mse": 0.12161491770298212,
+      "training_relative_improvement": 0.5766594390867479,
+      "selected_batch": 63
+    },
+    {
+      "experiment": "cppn_less_regular",
+      "seed": 4,
+      "initial_mse": 0.31424406863404,
+      "train_mse": 0.11453967524808117,
+      "test_mse": 0.11636515135786979,
+      "training_relative_improvement": 0.6355072802297792,
+      "selected_batch": 31
+    },
+    {
+      "experiment": "cppn_regular",
+      "seed": 0,
+      "initial_mse": 0.5459974876884481,
+      "train_mse": 0.08557277954984732,
+      "test_mse": 0.08837447375464182,
+      "training_relative_improvement": 0.843272576377355,
+      "selected_batch": 61
+    },
+    {
+      "experiment": "cppn_regular",
+      "seed": 1,
+      "initial_mse": 0.5443684831645546,
+      "train_mse": 0.07279313902178086,
+      "test_mse": 0.07613970187692401,
+      "training_relative_improvement": 0.866279659324479,
+      "selected_batch": 58
+    },
+    {
+      "experiment": "cppn_regular",
+      "seed": 2,
+      "initial_mse": 0.5444470307021567,
+      "train_mse": 0.2941668537756923,
+      "test_mse": 0.29600201289582,
+      "training_relative_improvement": 0.45969610047039056,
+      "selected_batch": 27
+    },
+    {
+      "experiment": "cppn_regular",
+      "seed": 3,
+      "initial_mse": 0.5191210728030018,
+      "train_mse": 0.22285351082142735,
+      "test_mse": 0.22514922798716203,
+      "training_relative_improvement": 0.5707099509212243,
+      "selected_batch": 58
+    },
+    {
+      "experiment": "cppn_regular",
+      "seed": 4,
+      "initial_mse": 0.5472851055642145,
+      "train_mse": 0.30969492453190517,
+      "test_mse": 0.3122315000373147,
+      "training_relative_improvement": 0.4341250631832373,
+      "selected_batch": 62
+    },
+    {
+      "experiment": "hyperneat",
+      "seed": 0,
+      "initial_mse": 0.1646424596816507,
+      "train_mse": 0.006398781774427986,
+      "test_mse": 0.004955685217662472,
+      "training_relative_improvement": 0.9611352880247261,
+      "selected_batch": 63
+    },
+    {
+      "experiment": "hyperneat",
+      "seed": 1,
+      "initial_mse": 0.11079105377822929,
+      "train_mse": 0.038705815092158646,
+      "test_mse": 0.03549421639060681,
+      "training_relative_improvement": 0.6506413309360144,
+      "selected_batch": 60
+    },
+    {
+      "experiment": "hyperneat",
+      "seed": 2,
+      "initial_mse": 0.12121936142784406,
+      "train_mse": 0.08968362842677546,
+      "test_mse": 0.08848561205156635,
+      "training_relative_improvement": 0.26015425778199863,
+      "selected_batch": 52
+    },
+    {
+      "experiment": "hyperneat",
+      "seed": 3,
+      "initial_mse": 0.10673840515923372,
+      "train_mse": 0.08181139375922597,
+      "test_mse": 0.08288354123776175,
+      "training_relative_improvement": 0.23353366918703078,
+      "selected_batch": 48
+    },
+    {
+      "experiment": "hyperneat",
+      "seed": 4,
+      "initial_mse": 0.15851974879664676,
+      "train_mse": 0.017963467947039957,
+      "test_mse": 0.016260297945647005,
+      "training_relative_improvement": 0.8866799368318206,
+      "selected_batch": 36
+    }
+  ],
+  "attention_selection_accuracy": [
+    {
+      "seed": 0,
+      "condition": "train",
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 0,
+      "condition": "changed_background",
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 1,
+      "condition": "train",
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 1,
+      "condition": "changed_background",
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 2,
+      "condition": "train",
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 2,
+      "condition": "changed_background",
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 3,
+      "condition": "train",
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 3,
+      "condition": "changed_background",
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 4,
+      "condition": "train",
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    },
+    {
+      "seed": 4,
+      "condition": "changed_background",
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0
+    }
+  ],
+  "hidden_node_activation_counts": {
+    "cppn_less_regular": {
+      "Sine": 5,
+      "Gaussian": 5,
+      "Linear": 3,
+      "Absolute": 4,
+      "Sigmoid": 4
+    },
+    "cppn_regular": {
+      "Sine": 1,
+      "Absolute": 5,
+      "Gaussian": 3,
+      "Sigmoid": 1
+    },
+    "hyperneat": {
+      "Gaussian": 3,
+      "Sine": 4,
+      "Sigmoid": 5,
+      "Linear": 1,
+      "Absolute": 1
+    }
+  },
+  "image_coordinate_sets_disjoint_exactly": true,
+  "hyperneat_shared_x_coordinates": [
+    "-1",
+    "-1/2",
+    "0",
+    "1/2",
+    "1"
+  ],
+  "posthoc_image_scale_context": {
+    "cppn_regular": {
+      "12": {
+        "mean": -0.016578694398545354,
+        "zero_predictor_mse": 0.511627151425725,
+        "best_constant_mse": 0.5113522983177646
+      },
+      "25": {
+        "mean": -0.017734244615667513,
+        "zero_predictor_mse": 0.5125177192894492,
+        "best_constant_mse": 0.512203215857361
+      }
+    },
+    "cppn_less_regular": {
+      "12": {
+        "mean": -0.010776151359054475,
+        "zero_predictor_mse": 0.2769902499324214,
+        "best_constant_mse": 0.27687412449430815
+      },
+      "25": {
+        "mean": -0.011527259000183877,
+        "zero_predictor_mse": 0.27762713574963266,
+        "best_constant_mse": 0.27749425804957534
+      }
+    }
+  },
+  "limitations": [
+    "Five seeds and deterministic toy tasks; no convergence threshold, confidence claim, or speed comparison was predefined.",
+    "Image errors cannot establish that the less-regular target is easier: its radial term is scaled by 0.65 and its overall target variance is lower.",
+    "HyperNEAT evaluation at nine points is resolution transfer on the same kernel, including all five training x coordinates, not a new-task test.",
+    "All attention winners select the target on both fixed backgrounds. Since only the same centers reach the controller, identical train/test errors follow; this does not establish broad visual generalization.",
+    "Substantial across-seed variation remains for image and HyperNEAT fitting; no hidden size penalty or held-out tuning was used."
+  ],
+  "raw_file_sha256": {
+    "attention_samples.csv": "d3eea1ae5e93a9d70efada36f96ee7a821378db1d03fd322452fef94e14793b5",
+    "attention_seed0.metadata.txt": "b49250a546b38c5bc5ac7765b911c64b3c1510b9066c296189fd58eda582db32",
+    "attention_seed0.parameters.csv": "1783a809a7e09ab6d6cadc6e5c64ce215282e75660bddec57febea70dedc0271",
+    "attention_seed1.metadata.txt": "3a2dfff48f22851429e8ea283f5e36173cca321a78fae7fc2116fbc13cf57427",
+    "attention_seed1.parameters.csv": "eaaa8388e0c29645a3f2c51cabaca2615e943e4fa93cc8c1a75b43a2b0329d8d",
+    "attention_seed2.metadata.txt": "28d36ef4ec658f152029a0ec9b4fdd73748e18077b2e3cf4618747869abc2034",
+    "attention_seed2.parameters.csv": "56548d3e4072ef2b72d8b7551249db3ac417a88ad1cad7eb66c3efb3368f165c",
+    "attention_seed3.metadata.txt": "2f2043fc9231cc58942080a0efba65d00b5f26417963d16cc70f9f6384fb4b1b",
+    "attention_seed3.parameters.csv": "220f8d535048179a6f15545d6574ff3944ffd32f57da278dcaf1003dff640ac5",
+    "attention_seed4.metadata.txt": "19aea64523d594363dced206ab8082e5eb6d6c8b507b990cd0bc05ac83f62969",
+    "attention_seed4.parameters.csv": "87b8d831252d478e82394594c4f7cbbd26ba8f2e109de087c03fab3f384c4c7b",
+    "cppn_less_regular_seed0.connections.csv": "afca4613d248269da2c0faa72faf41fce6628a740efc87d1a2f1480687d1a702",
+    "cppn_less_regular_seed0.metadata.txt": "aa19e11f3d94f105a3347fb2ffea4bb397a94974fe0267b27c2b14b35ab8b51a",
+    "cppn_less_regular_seed0.nodes.csv": "03f08285266e7e01af967ede759e9efe0a12b38dfca41ed3039fa113a800aaf3",
+    "cppn_less_regular_seed1.connections.csv": "09fe938ef23edec1a1a6eed2711a8e71367f5703b9eea8afc95032d03e43b9ce",
+    "cppn_less_regular_seed1.metadata.txt": "24db353c0e63e410871bb33f337acad3ab3e9008ed53e0a7adb7c7c6ce66d0fd",
+    "cppn_less_regular_seed1.nodes.csv": "965f2dfcf12408872c996c35141604b49468c4d9f0d53f713632ef1900941cac",
+    "cppn_less_regular_seed2.connections.csv": "04fcab1357ba2ae4f62eadca8fedf971a51bef4db15fccc2f9187cfa946d49a7",
+    "cppn_less_regular_seed2.metadata.txt": "2bf5214b17e95b4867165cacfc9beb6609501bdb8cb90babad5a880463564b67",
+    "cppn_less_regular_seed2.nodes.csv": "8a8e55d4b6659ae15822af96d0ad9890c6d5f2076540b4ae05f8488c4e40ba72",
+    "cppn_less_regular_seed3.connections.csv": "651748d3d9c7ed397bcbca75407bb2e7234141a5d114f5b547f80f21336b99fd",
+    "cppn_less_regular_seed3.metadata.txt": "f1ab354162c6ed994b751be00818e736cfe7727b6b5632c9f6f1ba2948e7e188",
+    "cppn_less_regular_seed3.nodes.csv": "a537ab606244b66d1ef1070d3f94f66c551820f056c8057043db7ef7abacc947",
+    "cppn_less_regular_seed4.connections.csv": "4263a10e469166591b2ef6c4068782d5a2403ac7afe74fc0ce703d2be6432a3b",
+    "cppn_less_regular_seed4.metadata.txt": "fef72676fdd817a6b471ef8497b8b76a3466b09dd55b326d375414f202e4a0ab",
+    "cppn_less_regular_seed4.nodes.csv": "8a349d15ebbda533e92c605f31e8923d81171b5a6e89d3850d331b6814fe9c0b",
+    "cppn_regular_seed0.connections.csv": "33cc4738c970b3f0e40513cc7b361cd1c4aa94c6d8c5607a9ac30af454e554bc",
+    "cppn_regular_seed0.metadata.txt": "eef68632e1b22e2ed95a52221a6a6afad53d69a9ef64f3886013e45e9cfd8554",
+    "cppn_regular_seed0.nodes.csv": "170c8f939d0de8049fc7e622a713b3a11c829a68fe0d800b7eff5542379e0f86",
+    "cppn_regular_seed1.connections.csv": "eeed266b7fc5ca8ca569407a4c987b87d277d819c505134dbce23b09221ea7d6",
+    "cppn_regular_seed1.metadata.txt": "03527d7d8105f997c8294c137fb15a2d91264e95157b7d00fbfb8686569c57b9",
+    "cppn_regular_seed1.nodes.csv": "a11f0ad5a895384c5f06dd39fa746d391909813a39945aef6b7e9d722512ce37",
+    "cppn_regular_seed2.connections.csv": "e0ecac3edd5f6463c0f82edd7d7b6744dd7eef8cff2a43570d71c6cb8a62e078",
+    "cppn_regular_seed2.metadata.txt": "7f8a72fa705024dfd2966ab9d4283c5f09857d8a6a65db591980cccae3107f3e",
+    "cppn_regular_seed2.nodes.csv": "28bb8bf6242e215e87af338a161170a6ac6513591e26ea8c730660d6a95df633",
+    "cppn_regular_seed3.connections.csv": "ce2064703b5721f53f303408645acdb5c0aa1e3fdd3686b577fae357d994b248",
+    "cppn_regular_seed3.metadata.txt": "b9ebfec5a4f39575a639f27202c4698d06e2a6db380d41e20f6fb140f1328b98",
+    "cppn_regular_seed3.nodes.csv": "7be7df9a1f39ec5bb7f9039cf7cd2f58d85b4d88af04a321a8197b2a7dad6293",
+    "cppn_regular_seed4.connections.csv": "0001c07778f0e6ef60ba329e5e1f1c9faa0d9cbf9cd3e9841040f4af448ef055",
+    "cppn_regular_seed4.metadata.txt": "820e6042ac712bb74e70da8d875d6dc2e8a823abf714b2043ac47d51b7d47f46",
+    "cppn_regular_seed4.nodes.csv": "17024de907e803ea2f8fe51067430cef016eeaedf79cdfd87cf055b5f742e462",
+    "curves.csv": "b05d95de2ded7816373058e5dc8872d3a0ad73b6810ac13ba798e45e265b0797",
+    "diagnostics.csv": "089bfb64eeae1a967506308df7b3384ff08c5b3d60ef275d9fd03b8910afd327",
+    "hyperneat_seed0.connections.csv": "22a39bdc40a38c09db469de8f8a6826c9c0843ca8503fc4fe4f9b22dc3146abb",
+    "hyperneat_seed0.metadata.txt": "fd5611921a688f4c6df3dcce679de084d5271b6a53ed5dcc7ca56006ba20f246",
+    "hyperneat_seed0.nodes.csv": "a6947ca5eb2df33b1bb6f63a2ed8ae293450316b900ce22ff9ad73eebc164f76",
+    "hyperneat_seed1.connections.csv": "e87fb700354db786f36a4b36468c80a0430dff47d6bbbed307db63d0cd134cbd",
+    "hyperneat_seed1.metadata.txt": "61a2bbc729721df5424c5bbbe8a6c9fcf2862164ea4fde648e5e83e3fd165e8a",
+    "hyperneat_seed1.nodes.csv": "d7776de43e1e5a0419870840da2f2b9859bd211ebba64e2360db76db89d75ea3",
+    "hyperneat_seed2.connections.csv": "98ee52f8b872a44ddd1a33409ce5b9d72408d615c3cbc8ed41ac7a6bd745b60e",
+    "hyperneat_seed2.metadata.txt": "e7a3f30c51faffad3827f318078ad4e58e4314a4be42bef706f8b198d46eb319",
+    "hyperneat_seed2.nodes.csv": "26c54a690b38e4c07c9aac872747b9e091f0d73fa8692eb9e8f6379b57751c6f",
+    "hyperneat_seed3.connections.csv": "d19a36b3e7a2500c53de35dacb89729ba8ae1e36d697eab94e1b5137b493d6d8",
+    "hyperneat_seed3.metadata.txt": "1664395f68f5813371eb767844f105d9bd2a241402c74f481f9d11f738fbac1b",
+    "hyperneat_seed3.nodes.csv": "ae4d1aaf6d5ed90da3d73171d93d362a7934c001afc3a2abc279c3f2b49d63f8",
+    "hyperneat_seed4.connections.csv": "d04b94100087dac8c7ba594af97c88011a65bf0dda2212dd842fb935a62757bb",
+    "hyperneat_seed4.metadata.txt": "3426d36c68642c9086a8cce3968aeb9124e83882237b714c723f6414e2683d36",
+    "hyperneat_seed4.nodes.csv": "ed57d7567dfdcd73a3602fd49573dacde273db29741d665f58895b35903112e8",
+    "image_samples.csv": "e800eaa2a94461994611439f8c6120c9c3c76f90ed39487edf4283002afbad75",
+    "manifest.md": "a7c51f214cec49985b76e3aaaf8b0a780609b989c8b0df27be68800fc323a5dc",
+    "runs.csv": "757469759e7d3c7cf4d9389a22c1b623094821b2e4c3e2468f6adbe8eae3d12f",
+    "substrate_weights.csv": "7d19dfa0e831de3bf9c2fb2ff1cfb24f51478c0b8fa876ceabb883b47d6dbe21"
+  },
+  "audited_source_sha256": {
+    "crates/nevo/examples/ch04_indirect.rs": "87ae09b7a218678becbcc86f3d4c22b1acf9f21f46167ac655a104f01c172e7b",
+    "crates/nevo/examples/ch04_support/mod.rs": "af63d88cb8565e6dc7a163dd5a5c9879b2e6352342231b42bd969d9a669f3f8d"
+  }
+}
