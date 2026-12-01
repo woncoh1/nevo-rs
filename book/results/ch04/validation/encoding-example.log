@@ -1,0 +1,14 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running `<workspace>/target_ch03g/debug/examples/ch04_encodings`
+Chapter 4: deterministic encoding walkthrough
+L-system: A after four rewrites = ABAABABA
+Reaction-diffusion: center 0.00, mass 1.00 (zero reaction)
+Hebbian update: weight 0.50 -> 1.00
+Local learning: inherited [0.0, 0.0], learned [0.5, 0.5], loss 1.00 -> 0.00
+DCT: one coefficient produces four weights, each 1.00
+Hypernetwork: target parameters [1.0, 0.5], output 2.50
+Dynamic hypernetwork: states 0.761594, 0.522684
+Voxel morphology: 7/27 occupied, 6 active and 1 counterphase
+Multiagent HyperNEAT: roles [-1.0, 0.0, 1.0], controller outputs [2.0, 4.0, 6.0]
+ES-HyperNEAT: 4 hidden nodes, 8 links, 40 CPPN queries
+ES timing: pulse outputs [0.0, 2.0]; reset starts at 0.0

@@ -348,6 +348,39 @@ retry or panic recovery is provided. Determinism requires evaluation to depend
 on explicit inputs/seeds, not scheduling or mutable shared state. CPU job
 parallelism does not imply SIMD, tensor batching, GPU or distributed support.
 
+## Indirect encodings (Chapter 4)
+
+Development belongs inside evaluation. `NeatConfig::cppn` reuses NEAT, adding
+per-node `NodeActivation` choices to the graph genotype. A private canonical map
+stores nondefault functions, preserving existing `NodeGene` literals. Ordinary
+NEAT retains its sigmoid and seeded random draw order. Function choice is part of
+GES input identity, survives structural operators and is inherited at crossover.
+The public configuration structs gain fields; exhaustive external literals must
+include them or use constructor/default update syntax.
+
+`Substrate::decode` constructs a fixed layered controller from CPPN endpoint
+queries. Weight magnitude or a link-expression output decides connectivity;
+explicit scale and controller activation decide the phenotype. Agent role and
+distance are optional query inputs. Coordinates are geometry; node IDs identify
+neurons. Decoded IDs/innovations are local and are not shared NEAT history.
+
+`decode_es_hyperneat` discovers hidden positions with bounded adaptive sampling,
+leaf variance and band extraction. It retains directed input-to-output paths and
+returns a recurrent genome with the existing synchronous tick contract. It does
+not settle a network internally. Query, tree, node and connection limits apply
+before pruning; numerical failures return no partial decoder result.
+
+Reaction-diffusion, L-system rewriting, Hebbian updates, DCT expansion, voxel
+decoding and attention selection are concrete independent functions/types. No new
+mandatory trait or backend dependency is introduced. Hypernetworks compose the
+existing MLP/RNN types. Learning state and inheritance remain evaluator/search
+decisions; altering an outstanding job's input is still invalid.
+
+Attention selection is Q/K-only. Row softmax produces probabilities, column sums
+rank input patches, and deterministic top-K returns their indices. Patch centers
+are retrieved separately so users can supply a different feature representation.
+Its full inspectable attention matrix retains quadratic token-count storage.
+
 ## Next implementation boundary
 
 Extend the coverage registry for the next chapter before adding abstractions.

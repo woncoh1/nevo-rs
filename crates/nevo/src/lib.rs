@@ -3,6 +3,7 @@
 //! Reusable algorithms and tasks share the Generate -> Evaluate -> Select
 //! protocol. Chapter 1 evolves a small neural controller; Chapter 2 adds
 //! foundational search methods, Pareto operators, and scalar neural primitives.
+//! Chapters 3–4 add graph evolution, control, and indirect representations.
 //! Benchmarks and tasks remain independent of concrete search algorithms.
 //!
 //! ```
@@ -19,6 +20,7 @@ pub mod control;
 pub mod encoding;
 #[cfg(feature = "parallel")]
 pub mod execution;
+pub mod indirect;
 pub mod multiobjective;
 pub mod neat;
 pub mod nn;

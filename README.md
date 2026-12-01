@@ -8,17 +8,38 @@ species. The same two core traits support vectors, evolving graphs, seed
 histories, and user-defined evaluation records.
 
 This repository contains the library, original book companion, and Rust
-notebooks together. **Chapters 1–3** now provide executable companions to
+notebooks together. **Chapters 1–4** now provide executable companions to
 [*Neuroevolution: Harnessing Creativity in AI Agent Design*](https://neuroevolutionbook.com/).
-The supplied full PDFs were reviewed on 2026-11-24; see the
-[source audit](book/source-audit-ch01-ch03.md) and [coverage](coverage.md) for
-implemented variants and remaining scope.
+The supplied full PDFs of Chapters 1–3 were reviewed on 2026-11-24 and Chapter 4
+on 2026-11-30; see the [source audits](book/README.md) and [coverage](coverage.md)
+for implemented variants and remaining scope.
 These are independently written teaching implementations with real results,
 not official exercise solutions or research-benchmark reproductions.
 
-## Chapter 3 update: generalization and recurrent NEAT
+## Chapter 4: indirect encodings
 
-The current milestone adds reusable episode statistics, explicit recurrent graph
+Evolve a compact procedure that generates a larger phenotype. The new
+`indirect` module adds fixed and adaptive HyperNEAT substrates, multiagent role
+coordinates, voxel morphology, developmental rules, compressed DCT weights and
+attention-based patch selection. `NeatConfig::cppn` reuses NEAT with inherited
+node functions; **Generate → Evaluate → Select** stays unchanged.
+
+```sh
+cargo run -p nevo --example ch04_encodings --locked
+cargo run -p nevo --example ch04_indirect --release --locked -- results/ch04_smoke --smoke
+```
+
+The [Chapter 4 walkthrough](book/ch04_indirect_encodings.md) and
+[executed Rust notebook](notebooks/ch04_indirect_encodings.ipynb) explain the
+building blocks. The [recorded study](book/results/ch04/README.md) contains four
+toy experiments × five seeds, fixed budgets, complete winner exports and
+training/held-out results. Original published physics and game benchmarks remain
+outside this milestone; [the source audit](book/source-audit-ch04.md) identifies
+those boundaries and corrects the attention row/column-sum caption.
+
+## Chapter 3: generalization and recurrent NEAT
+
+The Chapter 3 milestone adds reusable episode statistics, explicit recurrent graph
 execution, and a controlled double-pole study. It preserves the earlier
 single-start experiment in `book/results/ch03/` as a historical baseline.
 The new experiment compares one versus 16 training starts, ten optimizer seeds,
@@ -129,6 +150,9 @@ bounds apply at this execution boundary, not to every library user.
 | Perturbation gradient | `OpenAiEs`: mirrored Gaussian sampling, raw/centered-rank rewards, explicit SGD. |
 | Multiobjective evolution | `Nsga2`: rank/crowding survival and mating, uniform/Gaussian box-bounded variation. |
 | Topology evolution | `Neat`: historical alignment, structural mutation, compatibility species and shared-fitness quotas; feedforward and synchronous recurrent modes. |
+| CPPN evolution | `NeatConfig::cppn`: inherited neuron functions and function selection on node insertion. |
+| Geometric encodings | Fixed/multiagent HyperNEAT, adaptive ES-HyperNEAT and material-labelled voxel decoding. |
+| Development and attention | Bounded L-systems, reaction-diffusion, Hebbian updates, inverse DCT, Q/K patch voting and top-K retrieval. |
 | Mutation-only deep GA | `DeepGa`: top-parent truncation, dense Gaussian mutations, seed lineages and reevaluated elites. |
 | Reusable evolution components | Tournament/crossover/mutation, Pareto sorting/crowding, graph genes, innovations, compatibility and quota allocation. |
 | Neural computation | MLP with analytic MSE gradients; RNN/LSTM, convolution, max pooling, softmax and single/multi-head attention forward components. |
@@ -150,6 +174,9 @@ integrations. SpringWalker is not Gym's articulated BipedalWalker.
 
 ## Read and explore
 
+- [Chapter 4: indirect encodings](book/ch04_indirect_encodings.md)
+- [Chapter 4 executed Rust notebook](notebooks/ch04_indirect_encodings.ipynb)
+- [Chapter 4 experiment results](book/results/ch04/README.md)
 - [Chapter 3: neuroevolution](book/ch03_neuroevolution.md)
 - [Chapter 3 executed Rust notebook](notebooks/ch03_neuroevolution.ipynb)
 - [New controlled generalization results](book/results/ch03_generalization/README.md)
@@ -191,6 +218,7 @@ cargo run -p nevo --example ch02_neural --locked
 | `crates/nevo/src/algorithms/` | Stateful search methods through GES. |
 | `crates/nevo/src/neat/`, `encoding.rs` | Graph and seed representations plus reusable operations. |
 | `crates/nevo/src/nn/` | Scalar neural reference implementations. |
+| `crates/nevo/src/indirect/` | Developmental, geometric and attention-based representations. |
 | `crates/nevo/src/control/`, `tasks/`, `benchmarks/` | Headless worlds and evaluators independent of search. |
 | `crates/nevo/src/execution.rs` | Optional CPU parallel execution. |
 | `crates/nevo/examples/` | Reproducible CLI experiments using the public API. |
@@ -220,6 +248,7 @@ generated inputs and shrinks failures to smaller examples. Run the focused suite
 
 ```sh
 cargo test -p nevo --test properties --locked
+cargo test -p nevo --test indirect_properties --locked
 ```
 
 Commit any generated regression seed file so future runs replay the failure.
@@ -231,6 +260,7 @@ time. Run the benchmarks, or just check that every case executes:
 ```sh
 cargo bench -p nevo --bench foundations --locked
 cargo bench -p nevo --bench foundations --locked -- --test
+cargo bench -p nevo --bench indirect --locked -- --test
 ```
 
 | Benchmark | Timed work |
@@ -239,6 +269,7 @@ cargo bench -p nevo --bench foundations --locked -- --test
 | MLP inference | One forward pass through an 8 → hidden → 2 network; 8, 32 or 128 hidden units. |
 | NEAT compilation | Compile a fixed feedforward genome with 0 or 8 hidden nodes. |
 | NEAT inference | One forward pass through those already compiled networks. |
+| Indirect encoding (`--bench indirect`) | CPPN grids (8/32), HyperNEAT layers (8/32), one bounded ES decode, attention selection (16/64 tokens): seven cases. |
 
 Fixtures use fixed seeds. GA construction and initialization happen outside the
 timed region, with fresh search state for each iteration. Results are saved in
@@ -257,7 +288,7 @@ development dependencies pinned to preserve Rust 1.85.1 compatibility:
 
 ```sh
 cargo +1.85.1 test --workspace --all-features --locked
-cargo +1.85.1 bench -p nevo --bench foundations --locked --no-run
+cargo +1.85.1 bench -p nevo --benches --locked --no-run
 ```
 
 ### Validation and publication
@@ -269,7 +300,7 @@ The archive has no credentials or preconfigured remote repository.
 
 Inspired by the book by Sebastian Risi, Yujin Tang, David Ha, and Risto
 Miikkulainen. This project is not affiliated with its authors or publisher.
-The current scope was checked against the supplied full Chapters 1–3; the
+The current scope was checked against the supplied full Chapters 1–4; the
 original milestone also used public teaching materials and primary method references.
 No textbook text or official exercise solutions are redistributed.
 

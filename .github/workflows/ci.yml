@@ -29,6 +29,8 @@ jobs:
         run: cargo test --workspace --all-features --release --locked
       - name: Criterion smoke check
         run: cargo bench -p nevo --bench foundations --locked -- --test
+      - name: Indirect encoding benchmark smoke check
+        run: cargo bench -p nevo --bench indirect --locked -- --test
       - name: Documentation
         run: cargo doc --workspace --all-features --no-deps --locked
         env:
@@ -61,6 +63,10 @@ jobs:
         run: cargo run -p nevo --example ch03_parallel --features parallel --release --locked -- results/ch03
       - name: Chapter 3 controlled experiment smoke check
         run: cargo run -p nevo --example ch03_generalization --release --locked -- results/ch03_generalization_smoke --smoke
+      - name: Chapter 4 building blocks
+        run: cargo run -p nevo --example ch04_encodings --locked
+      - name: Chapter 4 experiment smoke check
+        run: cargo run -p nevo --example ch04_indirect --release --locked -- results/ch04_smoke --smoke
 
   msrv:
     runs-on: ubuntu-latest
@@ -71,4 +77,4 @@ jobs:
       - name: Test minimum supported toolchain
         run: cargo +1.85.1 test --workspace --all-features --locked
       - name: Compile benchmarks on minimum supported toolchain
-        run: cargo +1.85.1 bench -p nevo --bench foundations --locked --no-run
+        run: cargo +1.85.1 bench -p nevo --benches --locked --no-run

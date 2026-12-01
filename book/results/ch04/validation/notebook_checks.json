@@ -1,0 +1,28 @@
+{
+  "code_cells": 14,
+  "execution_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "error_outputs": 0,
+  "inline_svg_figures": [
+    "notebook_cell_7.svg",
+    "notebook_cell_23.svg"
+  ],
+  "kernel": "Evcxr 0.22.0",
+  "rust": "1.100.0",
+  "nevo_dependency": "../crates/nevo",
+  "figure_source": "Public NodeActivation evaluations and fresh Rust image winner replay"
+}

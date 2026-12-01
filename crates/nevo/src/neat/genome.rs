@@ -17,6 +17,59 @@ pub enum NetworkMode {
     Recurrent,
 }
 
+/// A neuron function for ordinary NEAT or compositional pattern-producing networks.
+///
+/// Functions have no learned scale or offset; incoming weights and the bias
+/// supply those parameters. `Sigmoid` preserves the original NEAT convention.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NodeActivation {
+    /// Steepened logistic, `1 / (1 + exp(-4.9 * x))`, evaluated stably.
+    #[default]
+    Sigmoid,
+    /// Hyperbolic tangent, with range `[-1, 1]`.
+    Tanh,
+    /// Gaussian, `exp(-x * x)`, with range `(0, 1]` before underflow.
+    Gaussian,
+    /// Sine in radians.
+    Sine,
+    /// Identity, `x`.
+    Linear,
+    /// Absolute value, `abs(x)`.
+    Absolute,
+    /// Square, `x * x`; an overflowing result is an error.
+    Square,
+}
+
+impl NodeActivation {
+    /// Apply this function to a finite input and reject nonfinite output.
+    ///
+    /// Sigmoid and Gaussian saturation remain defined for very large finite
+    /// inputs. Unbounded functions can report a numerical error instead.
+    pub fn apply(self, value: f64) -> Result<f64, NeatError> {
+        if !value.is_finite() {
+            return Err(NeatError::InvalidGenome("activation input must be finite"));
+        }
+        let output = match self {
+            Self::Sigmoid if value >= 0.0 => 1.0 / (1.0 + (-4.9 * value).exp()),
+            Self::Sigmoid => {
+                let exponential = (4.9 * value).exp();
+                exponential / (1.0 + exponential)
+            }
+            Self::Tanh => value.tanh(),
+            Self::Gaussian => (-value * value).exp(),
+            Self::Sine => value.sin(),
+            Self::Linear => value,
+            Self::Absolute => value.abs(),
+            Self::Square => value * value,
+        };
+        if output.is_finite() {
+            Ok(output)
+        } else {
+            Err(NeatError::Numerical("node activation overflowed"))
+        }
+    }
+}
+
 /// The role of a node in a NEAT graph.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NodeKind {
@@ -24,7 +77,7 @@ pub enum NodeKind {
     Input,
     /// The single constant input whose value is always one.
     Bias,
-    /// An evolved internal neuron with a steepened logistic activation.
+    /// An evolved internal neuron; its function defaults to steepened logistic.
     Hidden,
     /// An output neuron, ordered by ascending node ID at evaluation.
     Output,
@@ -74,13 +127,15 @@ impl Eq for ConnectionGene {}
 /// feedback. Every endpoint pair and innovation is unique. Disabled genes
 /// remain in historical alignment/compatibility but are not executed.
 ///
-/// Equality compares execution mode and weight bits, preserving the GES
+/// Equality compares execution mode, neuron functions and weight bits, preserving the GES
 /// input-identity contract even for a change between `0.0` and `-0.0`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Genome {
     pub(super) nodes: Vec<NodeGene>,
     pub(super) connections: Vec<ConnectionGene>,
     pub(super) mode: NetworkMode,
+    // Only nondefault functions are stored, keeping identity canonical.
+    pub(super) activations: BTreeMap<u64, NodeActivation>,
 }
 
 impl Genome {
@@ -111,6 +166,7 @@ impl Genome {
             nodes,
             connections,
             mode,
+            activations: BTreeMap::new(),
         };
         genome.validate()?;
         Ok(genome)
@@ -128,6 +184,37 @@ impl Genome {
     /// All connection genes, including disabled historical genes.
     pub fn connections(&self) -> &[ConnectionGene] {
         &self.connections
+    }
+
+    /// Function of a hidden or output neuron; ordinary NEAT defaults to sigmoid.
+    ///
+    /// Missing nodes and input/bias nodes are errors because their values are
+    /// supplied externally rather than computed through an activation function.
+    pub fn activation(&self, id: u64) -> Result<NodeActivation, NeatError> {
+        let index = self
+            .nodes
+            .binary_search_by_key(&id, |node| node.id)
+            .map_err(|_| NeatError::InvalidGenome("unknown activation node"))?;
+        if !matches!(self.nodes[index].kind, NodeKind::Hidden | NodeKind::Output) {
+            return Err(NeatError::InvalidGenome(
+                "inputs and bias have no activation",
+            ));
+        }
+        Ok(self.activations.get(&id).copied().unwrap_or_default())
+    }
+
+    /// Set a hidden/output neuron's function without changing its historical ID.
+    ///
+    /// Function choice is part of genotype identity. An error leaves the genome
+    /// unchanged; assigning the default sigmoid removes its stored override.
+    pub fn set_activation(&mut self, id: u64, activation: NodeActivation) -> Result<(), NeatError> {
+        self.activation(id)?;
+        if activation == NodeActivation::Sigmoid {
+            self.activations.remove(&id);
+        } else {
+            self.activations.insert(id, activation);
+        }
+        Ok(())
     }
     /// Number of evolved hidden node genes.
     pub fn hidden_node_count(&self) -> usize {
@@ -184,6 +271,14 @@ impl Genome {
             ));
         }
         let roles: BTreeMap<_, _> = self.nodes.iter().map(|node| (node.id, node.kind)).collect();
+        if self.activations.iter().any(|(id, activation)| {
+            !matches!(roles.get(id), Some(NodeKind::Hidden | NodeKind::Output))
+                || *activation == NodeActivation::Sigmoid
+        }) {
+            return Err(NeatError::InvalidGenome(
+                "invalid neuron activation override",
+            ));
+        }
         let mut endpoints = BTreeSet::new();
         for connection in &self.connections {
             let Some(from) = roles.get(&connection.from) else {
@@ -282,7 +377,7 @@ pub(super) fn creates_cycle(connections: &[ConnectionGene], from: u64, to: u64) 
     false
 }
 
-/// A compiled, stateless feedforward phenotype with `sigmoid(4.9 * sum)` nodes.
+/// A compiled, stateless phenotype with the genome's per-neuron functions.
 ///
 /// Input/output ordering follows ascending node IDs. Incoming terms are summed
 /// in innovation order. The evaluator uses the DAG's topological order rather
@@ -294,6 +389,7 @@ pub struct FeedForwardNetwork {
     bias: usize,
     order: Vec<usize>,
     incoming: Vec<Vec<(usize, f64)>>,
+    activations: Vec<NodeActivation>,
 }
 
 impl FeedForwardNetwork {
@@ -348,6 +444,17 @@ impl FeedForwardNetwork {
             bias,
             order,
             incoming,
+            activations: genome
+                .nodes
+                .iter()
+                .map(|node| {
+                    genome
+                        .activations
+                        .get(&node.id)
+                        .copied()
+                        .unwrap_or_default()
+                })
+                .collect(),
         })
     }
 
@@ -380,14 +487,7 @@ impl FeedForwardNetwork {
                     return Err(NeatError::Numerical("network affine sum overflowed"));
                 }
             }
-            // Saturation remains well-defined even if 4.9*sum reaches infinity;
-            // exponentials only receive nonpositive arguments in either branch.
-            values[index] = if sum >= 0.0 {
-                1.0 / (1.0 + (-4.9 * sum).exp())
-            } else {
-                let e = (4.9 * sum).exp();
-                e / (1.0 + e)
-            };
+            values[index] = self.activations[index].apply(sum)?;
         }
         Ok(self.outputs.iter().map(|&index| values[index]).collect())
     }
@@ -398,7 +498,7 @@ impl FeedForwardNetwork {
 /// At tick `t`, inputs and the bias use their current values. Every connection
 /// whose source is a hidden or output neuron reads that neuron's value from
 /// tick `t-1`. All hidden/output activations are then committed simultaneously,
-/// each using `sigmoid(4.9 * sum)`. Thus a hidden-to-output edge has a one-tick
+/// each using its genome's function (sigmoid by default). A hidden-to-output edge has a one-tick
 /// delay even when it is not part of a directed cycle. This convention permits
 /// self-links and output feedback without relying on node or traversal order.
 ///
@@ -419,6 +519,7 @@ pub struct RecurrentNetwork {
     neurons: Vec<usize>,
     external: Vec<bool>,
     incoming: Vec<Vec<(usize, f64)>>,
+    activations: Vec<NodeActivation>,
     values: Vec<f64>,
     scratch: Vec<f64>,
 }
@@ -481,6 +582,17 @@ impl RecurrentNetwork {
             neurons,
             external,
             incoming,
+            activations: genome
+                .nodes
+                .iter()
+                .map(|node| {
+                    genome
+                        .activations
+                        .get(&node.id)
+                        .copied()
+                        .unwrap_or_default()
+                })
+                .collect(),
             scratch: values.clone(),
             values,
         })
@@ -507,9 +619,9 @@ impl RecurrentNetwork {
     /// Advance exactly one synchronous tick and return the new output values.
     ///
     /// Input/output order follows ascending node IDs. Incorrect input shape,
-    /// nonfinite inputs, or overflowing affine sums return an error without
-    /// committing any new neuron state. Saturated finite affine sums use a
-    /// stable sigmoid. No convergence iteration or hidden warm-up is performed.
+    /// nonfinite inputs, or overflowing affine sums/activations return an error
+    /// without committing any new neuron state. No convergence iteration or
+    /// hidden warm-up is performed.
     pub fn step(&mut self, input: &[f64]) -> Result<Vec<f64>, NeatError> {
         if input.len() != self.inputs.len() || input.iter().any(|value| !value.is_finite()) {
             return Err(NeatError::InvalidGenome(
@@ -533,12 +645,7 @@ impl RecurrentNetwork {
                     return Err(NeatError::Numerical("network affine sum overflowed"));
                 }
             }
-            self.scratch[index] = if sum >= 0.0 {
-                1.0 / (1.0 + (-4.9 * sum).exp())
-            } else {
-                let exponential = (4.9 * sum).exp();
-                exponential / (1.0 + exponential)
-            };
+            self.scratch[index] = self.activations[index].apply(sum)?;
         }
         std::mem::swap(&mut self.values, &mut self.scratch);
         Ok(self

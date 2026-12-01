@@ -1,0 +1,7 @@
+id,kind,activation
+0,Input,
+1,Input,
+2,Bias,
+3,Output,Tanh
+10,Hidden,Absolute
+15,Hidden,Sigmoid
