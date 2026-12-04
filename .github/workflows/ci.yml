@@ -67,6 +67,10 @@ jobs:
         run: cargo run -p nevo --example ch04_encodings --locked
       - name: Chapter 4 experiment smoke check
         run: cargo run -p nevo --example ch04_indirect --release --locked -- results/ch04_smoke --smoke
+      - name: Chapter 4 direct/indirect comparison smoke check
+        run: cargo run -p nevo --example ch04_compare --release --locked -- results/ch04_comparison_smoke --smoke
+      - name: Audit Chapter 4 comparison smoke output
+        run: python scripts/report_ch04_comparison.py --input results/ch04_comparison_smoke --output results/ch04_comparison_smoke_report
 
   msrv:
     runs-on: ubuntu-latest

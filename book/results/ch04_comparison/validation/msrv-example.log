@@ -1,0 +1,14 @@
+   Compiling nevo-core v0.1.0-dev (<repo>/crates/nevo-core)
+   Compiling nevo v0.1.0-dev (<repo>/crates/nevo)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.69s
+     Running unittests examples/ch04_compare.rs (<workspace>/target_ch03g_msrv/debug/examples/ch04_compare-50c224082f239011)
+
+running 6 tests
+test models::tests::bilinear_interpolation_reproduces_affine_and_product_terms ... ok
+test models::tests::novel_error_excludes_exactly_the_old_coordinate_pairs ... ok
+test models::tests::fixed_cppn_parameter_order_and_functions_match_known_formula ... ok
+test models::tests::interpolation_preserves_training_nodes_and_decoded_weight_bounds ... ok
+test models::tests::matrix_loss_equals_linear_controller_basis_probe_loss ... ok
+test models::tests::cppn_decode_preserves_source_target_order_and_zero_connections ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -197,6 +197,12 @@ initial and final training loss, held-out loss, model size and complete winner
 exports. Training never reads held-out results. Diagnostic queries are counted
 separately from fitness evaluations, and no run is stopped for early success.
 
+The later [direct-versus-indirect study](ch04_comparison.md) compares direct
+weights and a fixed CPPN under CMA-ES, alongside CPPN-NEAT. It adds bilinear
+transfer baselines, new-coordinate error, and genotype/cost measurements.
+Its [separate results](results/ch04_comparison/README.md) retain all 60 runs;
+the November 30 records and notebook outputs remain unchanged.
+
 The numerical tests establish invariants and known values. Criterion measures
 decoder costs separately from evolutionary search quality. Neither establishes
 a research reproduction or a general algorithm ranking. Full published

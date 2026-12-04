@@ -1,0 +1,7 @@
+{
+  "smoke_winners": 12,
+  "deterministic_csv_values_identical": true,
+  "timing_fields_excluded": true,
+  "manifest_text_differs_only_by_protocol_note_added_before_full_study": true,
+  "nonempty_output_rejected_without_changes": true
+}

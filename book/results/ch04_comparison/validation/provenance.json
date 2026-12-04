@@ -1,0 +1,26 @@
+{
+  "recorded_date": "2026-12-04",
+  "base_commit": "ebd21c97d4d1303b0d9fb3f6c7a17941d8e92d7f",
+  "source_state": "comparison changes applied to base commit; exact source hashes below",
+  "source_sha256": {
+    "Cargo.lock": "4a1d345804e83ffc74cc06c9a7bf5dea8595b9f12f7c8ab660608ef822f9c0d3",
+    "Cargo.toml": "8c89c749ea91036fa5ca61152cf76dcd5ab41e4cc22af6f1b0e1c48ae70825f5",
+    "rust-toolchain.toml": "81c7da369b1489fcee345647a6311a247436f969710a6c5519d84d566df3cf1f",
+    "crates/nevo/Cargo.toml": "024b588051fd553d4f1c5df3516c1b9d603a23397c5b0bbdf03867efa0c17185",
+    "crates/nevo/examples/ch04_compare.rs": "be65c0f866111d505d5d0d4f9e3a23b8088c0700ef3d8f0d1228d241cd36b49b",
+    "crates/nevo/examples/ch04_compare/models.rs": "f55455f8e8cec360734f02c9b4a9f19e1cc622bfc878913d44f6206a4750c317",
+    "book/ch04_comparison.md": "934642ef5e6a5f0f833a0b8ad87038b0ad8fe36fde92d8aa5a24c6dc7f1fbe35",
+    "scripts/report_ch04_comparison.py": "e433ef5aa821ae450b0a2d6c5e489c5d5edd029bc87a3cabc0102153dd8d04ba"
+  },
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logical_cpu_count": 9,
+  "cpu_quota": "unavailable",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "python": "3.12.16",
+  "cargo_command": "cargo run -p nevo --example ch04_compare --release --locked -- results/ch04_comparison",
+  "profile": "release; Cargo defaults; default features; no RUSTFLAGS",
+  "execution": "serial; no concurrent local build or study during the timed run",
+  "binary_sha256": "f71a5d378f34bfe48daa0e7bf0e98108309da5a6e2c0fdc649fba86f7f598e13"
+}

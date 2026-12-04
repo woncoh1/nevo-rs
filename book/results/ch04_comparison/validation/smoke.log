@@ -1,0 +1,16 @@
+   Compiling nevo-core v0.1.0-dev (<repo>/crates/nevo-core)
+   Compiling nevo v0.1.0-dev (<repo>/crates/nevo)
+    Finished `release` profile [optimized] target(s) in 6.58s
+     Running `<workspace>/target_ch03g/release/examples/ch04_compare results/ch04_comparison_smoke --smoke`
+regular_direct_cma_n5_seed0: train MSE 0.222943 -> 0.179419; 24 evaluations
+regular_cppn_cma_n5_seed0: train MSE 0.135004 -> 0.135004; 24 evaluations
+regular_cppn_neat_n5_seed0: train MSE 0.164642 -> 0.164642; 24 evaluations
+regular_cppn_cma_n9_seed0: train MSE 0.123600 -> 0.123600; 24 evaluations
+regular_cppn_neat_n9_seed0: train MSE 0.152386 -> 0.152386; 24 evaluations
+regular_direct_cma_n9_seed0: train MSE 0.279845 -> 0.263736; 24 evaluations
+oscillatory_cppn_cma_n5_seed0: train MSE 0.038258 -> 0.038258; 24 evaluations
+oscillatory_cppn_neat_n5_seed0: train MSE 0.132757 -> 0.132757; 24 evaluations
+oscillatory_direct_cma_n5_seed0: train MSE 0.295715 -> 0.281023; 24 evaluations
+oscillatory_cppn_neat_n9_seed0: train MSE 0.120266 -> 0.120266; 24 evaluations
+oscillatory_direct_cma_n9_seed0: train MSE 0.234231 -> 0.234231; 24 evaluations
+oscillatory_cppn_cma_n9_seed0: train MSE 0.051402 -> 0.051402; 24 evaluations

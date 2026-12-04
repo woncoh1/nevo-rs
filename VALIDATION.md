@@ -1,6 +1,26 @@
 # Validation status
 
-## Current: Chapter 4 indirect encodings (2026-11-30)
+## Current: Chapter 4 direct/indirect comparison (2026-12-04)
+
+The [new comparison](book/results/ch04_comparison/README.md) completed all
+**60 runs / 245,760 evaluations**. Independent Python replay verified all
+60 winners, 210 model/grid outcomes and 14 oracle interpolation diagnostics;
+maximum numeric discrepancy was **3.11e-15**. The November 30 results and all
+**520 existing tracked result/notebook files** remain unchanged.
+
+Formatting, strict Clippy and documentation passed. Default tests: **291**;
+all-feature debug/release tests: **297 each**, including six new deterministic
+example tests. Those six also passed on Rust **1.85.1**. All **17 existing
+Criterion smoke cases** passed. No dependency, library API or core GES trait
+changed. The study reports short in-process timings, not new Criterion baselines.
+
+The [validation record](book/results/ch04_comparison/validation/README.md)
+contains commands, logs, source/runtime provenance, deterministic replay and
+output-protection checks. All five historical HyperNEAT transfer losses were
+reproduced exactly. This is a controlled teaching comparison and numerical
+replay, not a published research reproduction or general algorithm ranking.
+
+## Historical: Chapter 4 indirect encodings (2026-11-30)
 
 Verified on Linux x86_64 with Rust **1.100.0** and the **1.85.1 MSRV**.
 The full supplied Chapter 4 was reviewed; the
