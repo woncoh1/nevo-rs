@@ -1,0 +1,45 @@
+   Compiling nevo v0.1.0-dev (<repo>/crates/nevo)
+    Finished `bench` profile [optimized] target(s) in 2.02s
+     Running benches/foundations.rs (<workspace>/target_ch03g/release/build/nevo/29a4880d622744c9/out/foundations-29a4880d622744c9)
+Testing ga_sphere_generation/8
+Success
+Testing ga_sphere_generation/32
+Success
+Testing ga_sphere_generation/128
+Success
+
+Testing mlp_forward/8
+Success
+Testing mlp_forward/32
+Success
+Testing mlp_forward/128
+Success
+
+Testing neat_compile/0
+Success
+Testing neat_compile/8
+Success
+
+Testing neat_forward/0
+Success
+Testing neat_forward/8
+Success
+
+     Running benches/indirect.rs (<workspace>/target_ch03g/release/build/nevo/1aae11c137cdea21/out/indirect-1aae11c137cdea21)
+Testing cppn_grid/8
+Success
+Testing cppn_grid/32
+Success
+
+Testing hyperneat_decode/8
+Success
+Testing hyperneat_decode/32
+Success
+
+Testing es_hyperneat_decode
+Success
+
+Testing attention_selection/16
+Success
+Testing attention_selection/64
+Success

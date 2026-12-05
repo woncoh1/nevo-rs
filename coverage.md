@@ -58,7 +58,7 @@ method mentioned in that chapter has been implemented.
 
 | Book area | Current scope | Remaining boundary |
 | --- | --- | --- |
-| Regularity §4.1, pp.73–75 | Coordinate-based pattern fitting on two original targets, disjoint-grid evaluation. | No controlled direct-versus-indirect encoding comparison or universal regularity advantage. |
+| Regularity §4.1, pp.73–75 | Coordinate-based pattern fitting; matched direct/fixed-CPPN CMA-ES and CPPN-NEAT matrix fitting at two resolutions, with bilinear transfer baselines. | Five-seed teaching comparisons; no universal regularity advantage or control-task benchmark. |
 | Chemical development §4.2.1, pp.75–77 | `reaction_diffusion_step`: caller-supplied reaction law, periodic unit-grid diffusion, explicit Euler. | Full GRN and chemically guided neuron growth are unimplemented. |
 | Rewriting §4.2.2, pp.77–81 | Bounded deterministic parallel `rewrite_lsystem`. | Full cellular-encoding graph-rewrite GP, its evolutionary operators and experiment are unimplemented. |
 | Learning §4.2.3, pp.81–85 | Exact Hebbian-with-decay scalar/vector updates; existing MLP learning and explicit inheritance demonstration. | No Lamarckian GA, evolved plasticity protocol or Baldwin-effect experiment. |
@@ -73,7 +73,9 @@ method mentioned in that chapter has been implemented.
 
 See [the Chapter 4 source audit](book/source-audit-ch04.md),
 [walkthrough](book/ch04_indirect_encodings.md), and
-[recorded experiments](book/results/ch04/README.md).
+[recorded experiments](book/results/ch04/README.md). The later
+[direct/indirect comparison](book/results/ch04_comparison/README.md) records
+accuracy, genotype counts, computation and transfer scaling separately.
 
 ## Source and interpretation boundary
 

@@ -37,6 +37,16 @@ training/held-out results. Original published physics and game benchmarks remain
 outside this milestone; [the source audit](book/source-audit-ch04.md) identifies
 those boundaries and corrects the attention row/column-sum caption.
 
+The [direct-versus-indirect comparison](book/ch04_comparison.md) adds matched
+CMA-ES and CPPN-NEAT runs, bilinear resolution transfer, and size/cost measurements.
+Its [60-run results](book/results/ch04_comparison/README.md) preserve the original
+study and show where each representation helps or falls short.
+
+```sh
+cargo run -p nevo --example ch04_compare --release --locked -- results/ch04_comparison
+python scripts/report_ch04_comparison.py --input results/ch04_comparison --output results/ch04_comparison_report
+```
+
 ## Chapter 3: generalization and recurrent NEAT
 
 The Chapter 3 milestone adds reusable episode statistics, explicit recurrent graph

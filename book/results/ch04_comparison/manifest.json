@@ -1,0 +1,15 @@
+{
+  "protocol": "ch04-comparison-v1",
+  "smoke": false,
+  "seeds": [0, 1, 2, 3, 4],
+  "train_sizes": [5, 9],
+  "test_sizes": [5, 9, 17, 33],
+  "targets": ["regular", "oscillatory"],
+  "methods": ["direct_cma", "cppn_cma", "cppn_neat"],
+  "population": 64,
+  "batches": 64,
+  "threshold_nmse": 0.01,
+  "timing_repeats": 5,
+  "decode_iterations": 10,
+  "inference_iterations": 100
+}
